@@ -145,7 +145,7 @@ ul { list-style: none; }
 @media (min-width: 1025px) { .hero h1 { font-size: var(--fs-h2); max-width: 12.5em; } }
 .hero__sub { margin-top: clamp(16px, 3.5vh, 32px); max-width: 33rem; color: var(--ink-2); font-size: var(--fs-lead); }
 .hero__row { margin-top: clamp(24px, 5vh, 48px); display: flex; align-items: center; gap: var(--sp-5); flex-wrap: wrap; }
-.hero__meta { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-block: var(--sp-3); color: var(--ink-3); font-size: var(--fs-small); position: relative; z-index: 1; }
+.hero__meta { display: flex; justify-content: flex-end; border-top: 1px solid var(--line); padding-block: var(--sp-3); color: var(--ink-3); font-size: var(--fs-small); position: relative; z-index: 1; }
 
 /* ---------- Секции ---------- */
 .section { padding-block: var(--sec) 0; }
