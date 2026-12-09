@@ -43,6 +43,22 @@ export const PROJECTS = [
     summary: "Продуктовый дизайн-концепт сервиса онлайн-записи: архитектура, сценарий записи и интерфейс MVP.",
     hasCase: true,
   },
+  {
+    slug: "nioteks",
+    status: "ready",
+    title: "NIOTEKS",
+    caption: "Редизайн корпоративного B2B-сайта и каталога производителя полимерного оборудования.",
+    category: "Корпоративный сайт",
+    platform: "Веб",
+    cover: "assets/projects/nioteks/cover.webp",   // обложка карточки, 16:9
+    coverW: 3000, coverH: 1691,
+    coverM: "assets/projects/nioteks/cover-m.webp",
+    coverMW: 1440, coverMH: 1800,
+    coverBg: "#f1f1ef",
+    coverAlt: "Обложка кейса NIOTEKS: название, роль и экраны сайта — главная и карточка товара",
+    summary: "Редизайн корпоративного сайта производителя оборудования из химически стойких полимеров: каталог, проекты и сценарий заявки без форм.",
+    hasCase: true,
+  },
 
 ];
 

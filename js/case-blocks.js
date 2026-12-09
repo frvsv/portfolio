@@ -326,10 +326,19 @@ function timeline(b) {
   return `<ol class="tl">${b.items.map((i) => `<li class="tl__i${i.tone ? ` tl__i--${i.tone}` : ""}" style="flex-grow:${i.grow || 1}"><h4 class="plabel">${plain(i.label)}</h4><p>${plain(i.value)}</p></li>`).join("")}</ol>`;
 }
 
+// Широкие экраны сайта (десктоп): одна картинка или ряд из 2–3, подпись под ними
+function shot(b) {
+  const items = b.items || [b];
+  const cap = b.caption ? `<figcaption class="note">${plain(b.caption)}</figcaption>` : "";
+  return `<figure class="shot shot--${items.length}">${items.map((i) => img(i, "shot__img")).join("")}${cap}</figure>`;
+}
+// Заглушка для данных, которых пока нет (видна в черновике, помечена явно)
+const ph = (b) => `<aside class="ph"><b>Заглушка.</b> <span>${plain(b.text)}</span></aside>`;
+
 // Уникальный блок: произвольная вёрстка автора (доверенный HTML из data/cases/<slug>.js)
 const htmlBlock = (b) => b.html;
 
-const REGISTRY = { html: htmlBlock, cards, banner, bar: barBlock, note: noteBlock, status: statusBlock, method, compare, journey, insights, palette, flow, feature, timeline, scenario };
+const REGISTRY = { html: htmlBlock, cards, banner, bar: barBlock, note: noteBlock, status: statusBlock, method, compare, journey, insights, palette, flow, feature, timeline, scenario, shot, ph };
 
 // Свой тип блока можно зарегистрировать из кода: registerBlock("мой-тип", (данные, раздел) => "<html>")
 export const registerBlock = (type, fn) => { REGISTRY[type] = fn; };
@@ -349,12 +358,13 @@ export function renderSection(sec) {
 
 export function renderCover(c) {
   const meta = c.meta.map(([k, v, sub]) => `<div class="tile"><dt>${plain(k)}</dt><dd>${plain(v)}${sub ? `<small>${plain(sub)}</small>` : ""}</dd></div>`).join("");
-  return `<header class="cover">
+  return `<header class="cover${c.wide ? " cover--wide" : ""}">
     <div class="cover__text">
       ${c.brand ? `<h1 class="cover__brand">${img({ ...c.brand.icon, alt: "" }, "cover__icon")}${img(c.brand.wordmark, "cover__word")}</h1>` : `<h1 class="cover__title">${plain(c.title)}</h1>`}
       <p class="cover__tag">${plain(c.tagline)}</p>
       <dl class="tiles">${meta}</dl>
       <p class="bar cover__result">${plain(c.result)}</p>
+      ${c.link ? `<a class="cover__link" href="${esc(c.link.href)}" target="_blank" rel="noopener">${esc(c.link.text)} <span aria-hidden="true">↗</span></a>` : ""}
     </div>
     <div class="cover__media">${img(c.image, "cover__phone")}</div>
   </header>`;

@@ -310,3 +310,32 @@
 .status { display: flex; gap: var(--sp-3); align-items: baseline; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--accent); border-radius: var(--radius, 12px); font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
 .status b { color: var(--accent); font-weight: 600; flex: none; }
 @media (max-width: 640px) { .status { flex-direction: column; gap: var(--sp-1); } }
+
+
+/* ---------- NIOTEKS: широкая обложка, экраны сайта, заглушки ---------- */
+.cover--wide { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: clamp(24px, 4vw, 64px); }
+.cover--wide .cover__media { max-width: none; }
+.cover--wide .cover__media::before { display: none; }
+.cover--wide .cover__phone { width: 100%; }
+.cover__link { display: inline-flex; gap: var(--sp-1); margin-top: var(--sp-4); font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cover__link:hover { color: var(--accent); }
+.shot { margin: 0; display: grid; gap: var(--sp-4); width: 100%; }
+.shot--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.shot--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.shot__img { width: 100%; height: auto; border-radius: var(--r-sm); box-shadow: 0 0 0 1px rgba(21, 20, 15, .08); background: #fff; }
+.shot .note { grid-column: 1 / -1; }
+.ph { border: 1px dashed var(--ink-3); border-radius: var(--r-sm); padding: var(--sp-4); color: var(--ink-2); font-size: var(--fs-small); background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(0,0,0,.025) 10px 20px); }
+.ph b { color: var(--ink); }
+@media (max-width: 720px) { .shot--2, .shot--3 { grid-template-columns: minmax(0, 1fr); } }
+
+/* NIOTEKS: демонстрация кнопок сайта */
+.nio-ui { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); background: #d9d9d9; border-radius: var(--r); padding: var(--sp-5); font-family: 'Montserrat', var(--font); }
+.nio-ui__col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
+.nio-ui__k { font: 500 var(--fs-small)/1 var(--font); color: #6b6b6b; }
+.nio-b { display: inline-block; padding: 14px 28px; border-radius: 999px; background: #d21517; color: #fff; font-weight: 600; font-size: 14px; border: 1px solid #d21517; }
+.nio-b--h { background: #fff; color: #000; border-color: #fff; }
+.nio-tab { display: inline-block; padding: 9px 22px; border-radius: 999px; border: 1px solid #b0b0b0; color: #000; font-weight: 500; font-size: 12px; }
+.nio-tab--h { border-color: #d21517; }
+.nio-tg { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; color: #000; font-weight: 500; font-size: 12px; }
+.nio-tg--h { background: #d21517; color: #fff; }
+@media (max-width: 720px) { .nio-ui { grid-template-columns: minmax(0, 1fr); } }
