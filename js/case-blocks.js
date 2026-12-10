@@ -363,7 +363,7 @@ export function renderCover(c) {
       ${c.brand ? `<h1 class="cover__brand">${img({ ...c.brand.icon, alt: "" }, "cover__icon")}${img(c.brand.wordmark, "cover__word")}</h1>` : `<h1 class="cover__title">${plain(c.title)}</h1>`}
       <p class="cover__tag">${plain(c.tagline)}</p>
       <dl class="tiles">${meta}</dl>
-      <p class="bar cover__result">${plain(c.result)}</p>
+      ${c.result ? `<p class="bar cover__result">${plain(c.result)}</p>` : ""}
       ${c.link ? `<a class="cover__link" href="${esc(c.link.href)}" target="_blank" rel="noopener">${esc(c.link.text)} <span aria-hidden="true">↗</span></a>` : ""}
     </div>
     <div class="cover__media">${img(c.image, "cover__phone")}</div>
