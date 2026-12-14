@@ -339,3 +339,7 @@
 .nio-tg { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; color: #000; font-weight: 500; font-size: 12px; }
 .nio-tg--h { background: #d21517; color: #fff; }
 @media (max-width: 720px) { .nio-ui { grid-template-columns: minmax(0, 1fr); } }
+
+/* NIOTEKS: широкая обложка на узких экранах — одна колонка, плитки по две в ряд */
+.cover--wide .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-5, 24px); }
+@media (max-width: 900px) { .cover--wide { grid-template-columns: minmax(0, 1fr); } .cover--wide .cover__media { justify-self: stretch; } }

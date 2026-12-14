@@ -217,7 +217,7 @@ function palette(b) {
   return `<div class="pal">
     <div class="pal__main">${b.main.map((s) => sw(s, `sw--${s.size}`)).join("")}</div>
     <div class="pal__aux">${b.aux.map((s) => sw(s, "sw--aux")).join("")}</div>
-    <div class="pal__fonts">${b.fonts.map((f) => specimen(f, b.sample)).join("")}</div>
+    ${b.fonts ? `<div class="pal__fonts">${b.fonts.map((f) => specimen(f, b.sample)).join("")}</div>` : ""}
   </div>`;
 }
 
